@@ -2460,7 +2460,7 @@
       </section>
 
       <!-- ==================== TRANG 5: GIFT FINDER ==================== -->
-      <section id="page-finder" class="page-section hidden py-12 lg:py-16">
+       <section id="page-finder" class="page-section hidden py-12 lg:py-16">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center max-w-xl mx-auto mb-8 space-y-2">
             <span
@@ -2472,6 +2472,10 @@
             >
               Tìm Hộp Quà Hoàn Hảo
             </h1>
+            <p class="text-xs sm:text-sm text-mutedBrown">
+              Câu hỏi phía sau sẽ tự động thích ứng theo lựa chọn trước đó để
+              gợi ý hộp quà chuẩn gu nhất
+            </p>
           </div>
           <div
             id="finder-quiz"
@@ -2486,16 +2490,20 @@
               <span
                 id="finder-step-label"
                 class="text-dustyRose font-bold tabular-nums"
-                >Bước 1 / 5</span
+                >Bước 1 / 7</span
               >
             </div>
             <div class="w-full h-2 rounded-full bg-beige overflow-hidden">
               <div
                 id="finder-progress"
                 class="h-full bg-gradient-to-r from-dustyRose to-champagne transition-all duration-300"
-                style="width: 20%"
+                style="width: 14%"
               ></div>
             </div>
+            <div
+              id="finder-context-chips"
+              class="hidden flex-wrap items-center gap-1.5"
+            ></div>
             <div id="finder-question-area"></div>
             <div class="flex justify-between pt-5 border-t border-warmBorder">
               <button
@@ -2541,56 +2549,19 @@
                   Làm lại trắc nghiệm
                 </button>
               </div>
-              <div
-                id="finder-premade-results"
-                class="grid grid-cols-1 md:grid-cols-2 gap-5"
-              ></div>
+              <div id="finder-answers-pills" class="flex flex-wrap gap-2"></div>
+              <div class="space-y-3">
+                <h3 class="font-serif text-xl font-bold text-darkBrown">
+                  Set Quà Phối Sẵn Phù Hợp Nhất
+                </h3>
+                <div
+                  id="finder-premade-results"
+                  class="grid grid-cols-1 md:grid-cols-2 gap-5"
+                ></div>
+              </div>
               <div id="finder-custom-result"></div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- ==================== TRANG 6: ĐƠN HÀNG ==================== -->
-      <section id="page-orders" class="page-section hidden py-12 lg:py-16">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div
-            class="bg-white p-6 sm:p-8 rounded-3xl border border-warmBorder shadow-2xs space-y-4"
-          >
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h1 class="font-serif text-3xl font-bold text-darkBrown">
-                  Tra Cứu &amp; Lịch Sử Đơn Hàng
-                </h1>
-                <p
-                  id="orders-page-subtitle"
-                  class="text-xs text-mutedBrown mt-1"
-                ></p>
-              </div>
-              <button
-                type="button"
-                onclick="refreshAllCloudData()"
-                class="px-4 py-2 rounded-full bg-beige hover:bg-softRose text-xs font-bold transition-colors"
-              >
-                <i class="fa-solid fa-rotate mr-1.5"></i> Làm mới dữ liệu
-              </button>
-            </div>
-            <div class="flex gap-2">
-              <input
-                id="order-search-input"
-                type="text"
-                oninput="renderCustomerOrders()"
-                placeholder="Tìm theo mã đơn (MCTT-...) hoặc tên sản phẩm..."
-                class="flex-1 px-4 py-2.5 rounded-full border border-warmBorder bg-cream text-xs"
-              />
-            </div>
-          </div>
-          <div id="orders-stats" class="grid grid-cols-2 gap-4"></div>
-          <div
-            id="orders-filter-tabs"
-            class="flex gap-2 overflow-x-auto pb-1"
-          ></div>
-          <div id="customer-orders-list" class="space-y-4"></div>
         </div>
       </section>
 
@@ -2859,11 +2830,11 @@
     </main>
 
     <!-- FOOTER -->
-    <footer
+     <footer
       class="relative z-10 mt-16 bg-deepPlum text-cream/85 border-t border-champagne/25"
     >
       <div
-        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 text-sm"
       >
         <div class="space-y-4">
           <div class="flex items-center gap-3">
@@ -2956,43 +2927,6 @@
             class="block text-cream/80 hover:text-champagne transition-colors"
           >
             Sự Kiện &amp; Minigame
-          </button>
-        </div>
-        <div class="space-y-3 text-xs">
-          <h4 class="font-serif text-base font-bold text-white">
-            Hỗ trợ khách hàng
-          </h4>
-          <button
-            type="button"
-            onclick="navigateTo('orders')"
-            class="block text-cream/80 hover:text-champagne transition-colors"
-          >
-            Tra cứu đơn hàng
-          </button>
-          <button
-            type="button"
-            onclick="
-              showToast('Chính sách gói quà & bảo hành đang được cập nhật.')
-            "
-            class="block text-cream/80 hover:text-champagne transition-colors"
-          >
-            Chính sách gói quà &amp; bảo hành
-          </button>
-          <button
-            type="button"
-            onclick="
-              showToast('Hướng dẫn bảo quản nến & hoa khô đang được cập nhật.')
-            "
-            class="block text-cream/80 hover:text-champagne transition-colors"
-          >
-            Hướng dẫn bảo quản nến &amp; hoa khô
-          </button>
-          <button
-            type="button"
-            onclick="showToast('Mục câu hỏi thường gặp đang được cập nhật.')"
-            class="block text-cream/80 hover:text-champagne transition-colors"
-          >
-            Câu hỏi thường gặp
           </button>
         </div>
         <div class="space-y-3 text-xs">
@@ -7593,118 +7527,697 @@
         );
       }
 
-      const FINDER_STEPS = [
-        {
+      let finderStepIdx = 0;
+      let finderAnswers = {};
+      let lastFinderCombo = null;
+
+      function getFinderSteps(ans = {}) {
+        const rec = ans.recipient || "lover";
+        const occ = ans.occasion || "";
+        const pers = ans.personality || "";
+        const det = ans.detail_focus || "";
+        const box = ans.box_style || "";
+
+        // Bước 1: Đối tượng nhận quà
+        const step1 = {
           key: "recipient",
+          short: "Người nhận",
           title: "Người nhận hộp quà này là ai?",
+          subtitle:
+            "MoCuaTraiTim sẽ điều chỉnh toàn bộ câu hỏi tiếp theo dựa trên mối quan hệ này",
           options: [
-            { val: "lover", label: "Người yêu / Vợ / Chồng", icon: "fa-heart" },
             {
-              val: "friend",
-              label: "Bạn thân / Đồng nghiệp",
+              val: "lover",
+              label: "Người yêu / Vợ / Chồng / Crush",
+              icon: "fa-heart",
+              hint: "Ưu tiên cảm xúc lãng mạn, ngọt ngào & kỷ niệm",
+            },
+            {
+              val: "bestie",
+              label: "Bạn thân / Tri kỷ",
               icon: "fa-user-group",
+              hint: "Trẻ trung, hợp gu, vui vẻ & thiết thực",
             },
             {
               val: "family",
               label: "Mẹ / Chị gái / Người thân",
               icon: "fa-house",
+              hint: "Ấm áp, quan tâm sức khỏe & gắn kết gia đình",
+            },
+            {
+              val: "colleague",
+              label: "Đồng nghiệp / Sếp / Thầy cô",
+              icon: "fa-briefcase",
+              hint: "Thanh lịch, chỉn chu & tinh tế nơi công sở",
             },
           ],
-        },
-        {
-          key: "occasion",
-          title: "Dịp đặc biệt nào sắp diễn ra?",
+        };
+
+        // Bước 2: Dịp tặng (thay đổi theo Người nhận ở Bước 1)
+        const occasionMap = {
+          lover: {
+            title: "Bạn đang chuẩn bị quà cho dịp đặc biệt nào của hai người?",
+            subtitle: "Mỗi dịp sẽ có cách phối quà và lời chúc khác nhau",
+            options: [
+              {
+                val: "anniversary",
+                label: "Kỷ niệm ngày yêu / Ngày cưới",
+                icon: "fa-champagne-glasses",
+                hint: "Lưu giữ cột mốc đáng nhớ bên nhau",
+              },
+              {
+                val: "romantic_day",
+                label: "Tỏ tình / Hẹn hò / Valentine / 8-3",
+                icon: "fa-heart-pulse",
+                hint: "Tạo rung động ngọt ngào, bất ngờ",
+              },
+              {
+                val: "birthday",
+                label: "Sinh nhật người thương",
+                icon: "fa-cake-candles",
+                hint: "Rạng rỡ, ấm áp ngày tuổi mới",
+              },
+              {
+                val: "just_because",
+                label: "Quà bất ngờ chẳng nhân dịp gì",
+                icon: "fa-wand-magic-sparkles",
+                hint: "Nhắc nhớ rằng bạn luôn nghĩ về người ấy",
+              },
+            ],
+          },
+          bestie: {
+            title: "Dịp nào khiến bạn muốn gửi tặng hộp quà cho bạn thân?",
+            subtitle: "Chọn hoàn cảnh để gợi ý đúng sắc thái tình bạn",
+            options: [
+              {
+                val: "birthday",
+                label: "Sinh nhật bạn thân",
+                icon: "fa-cake-candles",
+                hint: "Đúng sở thích cá nhân & cực bắt mắt",
+              },
+              {
+                val: "cheerup",
+                label: "Động viên / Chữa lành sau áp lực",
+                icon: "fa-sun",
+                hint: "Xoa dịu căng thẳng, tiếp thêm năng lượng",
+              },
+              {
+                val: "milestone",
+                label: "Tốt nghiệp / Công việc mới",
+                icon: "fa-graduation-cap",
+                hint: "Chúc mừng chặng đường mới rực rỡ",
+              },
+              {
+                val: "thanks",
+                label: "Cảm ơn vì đã luôn đồng hành",
+                icon: "fa-handshake",
+                hint: "Tri ân tình bạn bền chặt",
+              },
+            ],
+          },
+          family: {
+            title: "Bạn muốn trao gửi hộp quà này nhân dịp nào cho gia đình?",
+            subtitle: "Chọn dịp phù hợp để gợi ý món quà ấm áp nhất",
+            options: [
+              {
+                val: "birthday",
+                label: "Sinh nhật Mẹ / Chị / Người thân",
+                icon: "fa-cake-candles",
+                hint: "Trân trọng và đong đầy tình cảm",
+              },
+              {
+                val: "health",
+                label: "Chúc sức khỏe / Ngày của Mẹ / Vu Lan",
+                icon: "fa-spa",
+                hint: "Dịu nhẹ, chăm sóc giấc ngủ & tinh thần",
+              },
+              {
+                val: "thanks",
+                label: "Lời cảm ơn ấm áp gửi người thân",
+                icon: "fa-envelope-open-text",
+                hint: "Thay lời yêu thương khó nói thành lời",
+              },
+              {
+                val: "home",
+                label: "Tân gia / Làm mới góc nhà",
+                icon: "fa-seedling",
+                hint: "Những món decor & gia dụng dùng bền lâu",
+              },
+            ],
+          },
+          colleague: {
+            title: "Hoàn cảnh trao tặng món quà này là gì?",
+            subtitle: "Giúp bạn giữ trọn sự tinh tế và chuẩn mực",
+            options: [
+              {
+                val: "thanks",
+                label: "Tri ân thầy cô / Cảm ơn sự hỗ trợ",
+                icon: "fa-award",
+                hint: "Trang nhã, thể hiện sự trân trọng",
+              },
+              {
+                val: "farewell",
+                label: "Chia tay / Chuyển công tác",
+                icon: "fa-paper-plane",
+                hint: "Lưu lại kỷ niệm đẹp nơi công sở",
+              },
+              {
+                val: "birthday",
+                label: "Sinh nhật đồng nghiệp / Sếp",
+                icon: "fa-cake-candles",
+                hint: "Lịch sự, tinh tế và dễ sử dụng",
+              },
+              {
+                val: "promotion",
+                label: "Chúc mừng thăng chức / Thành công mới",
+                icon: "fa-crown",
+                hint: "Sang trọng, chúc công việc hanh thông",
+              },
+            ],
+          },
+        };
+        const occCfg = occasionMap[rec] || occasionMap.lover;
+        const step2 = { key: "occasion", short: "Dịp tặng", ...occCfg };
+
+        // Bước 3: Gu / Tính cách (thay đổi theo Người nhận + Dịp tặng)
+        let step3Cfg;
+        if (rec === "lover") {
+          step3Cfg = {
+            title:
+              occ === "anniversary" || occ === "romantic_day"
+                ? "Người ấy dễ rung động bởi kiểu quà tặng nào nhất?"
+                : "Phong cách thường ngày của người thương thiên về hướng nào?",
+            subtitle: "Chọn đúng gu để món quà chạm đúng cảm xúc",
+            options: [
+              {
+                val: "romantic",
+                label: "Lãng mạn, thích ánh đèn ấm & âm nhạc",
+                icon: "fa-wand-magic-sparkles",
+                hint: "Hợp Cầu pha lê 3D, Hộp nhạc gỗ cổ điển",
+              },
+              {
+                val: "sweet",
+                label: "Ngọt ngào, đáng yêu & mê đồ thủ công",
+                icon: "fa-heart",
+                hint: "Hợp Gấu móc len, Socola, Bó hoa khô",
+              },
+              {
+                val: "elegant",
+                label: "Tinh tế, trưởng thành & chuộng mùi hương",
+                icon: "fa-gem",
+                hint: "Hợp Đồng hồ dây da, Nước hoa mini 15ml",
+              },
+              {
+                val: "cozy",
+                label: "Thích bình yên, thư giãn tại nhà",
+                icon: "fa-spa",
+                hint: "Hợp Nến thơm bấc gỗ, Trà hoa, Cốc sứ",
+              },
+            ],
+          };
+        } else if (rec === "bestie") {
+          step3Cfg = {
+            title:
+              occ === "cheerup"
+                ? "Cách nào giúp bạn thân của bạn nạp lại năng lượng nhanh nhất?"
+                : "Gu thẩm mỹ nổi bật của người bạn ấy là gì?",
+            subtitle: "Dựa trên mối quan hệ bạn thân và dịp bạn vừa chọn",
+            options: [
+              {
+                val: "cute",
+                label: "Dễ thương, thích phụ kiện & đồ decor xinh",
+                icon: "fa-cat",
+                hint: "Hợp Gấu len, Móc khóa mèo, Kẹp tóc, Gương mini",
+              },
+              {
+                val: "cozy",
+                label: "Thích chill ở nhà với nến, trà & âm nhạc",
+                icon: "fa-mug-hot",
+                hint: "Hợp Nến thơm, Trà hoa cúc chi, Cốc sứ",
+              },
+              {
+                val: "practical",
+                label: "Thực tế, thích đồ dùng đi học / đi làm",
+                icon: "fa-bag-shopping",
+                hint: "Hợp Bình giữ nhiệt, Túi canvas, Sổ tay",
+              },
+              {
+                val: "romantic",
+                label: "Thích đồ lưu niệm nghệ thuật & hoài cổ",
+                icon: "fa-music",
+                hint: "Hợp Cầu pha lê 3D, Hộp nhạc, Bookmark",
+              },
+            ],
+          };
+        } else if (rec === "family") {
+          step3Cfg = {
+            title: "Người thân của bạn thường quan tâm điều gì nhất?",
+            subtitle: "Ưu tiên những món quà thực sự hữu ích và ấm lòng",
+            options: [
+              {
+                val: "cozy",
+                label: "Chăm sóc sức khỏe, giấc ngủ & thư giãn",
+                icon: "fa-spa",
+                hint: "Hợp Trà thảo mộc, Muối tắm, Tinh dầu",
+              },
+              {
+                val: "practical",
+                label: "Tiện ích ấm áp dùng mỗi ngày",
+                icon: "fa-mug-saucer",
+                hint: "Hợp Khăn len, Bình giữ nhiệt, Cốc sứ",
+              },
+              {
+                val: "homey",
+                label: "Trang trí góc nhà xanh mát & mộc mạc",
+                icon: "fa-seedling",
+                hint: "Hợp Cây cảnh mini, Lót ly mây đan, Hoa khô",
+              },
+            ],
+          };
+        } else {
+          step3Cfg = {
+            title: "Phong cách làm việc của người nhận như thế nào?",
+            subtitle: "Chọn phong cách hài hòa với môi trường công sở / sư phạm",
+            options: [
+              {
+                val: "professional",
+                label: "Chỉn chu, cổ điển & hay ghi chép",
+                icon: "fa-pen-nib",
+                hint: "Hợp Bút máy đen vàng, Sổ tay bìa da, Đồng hồ",
+              },
+              {
+                val: "practical",
+                label: "Hiện đại, thích bàn làm việc gọn gàng",
+                icon: "fa-desktop",
+                hint: "Hợp Giá đỡ gỗ óc chó, Lịch pha lê, Bình giữ nhiệt",
+              },
+              {
+                val: "cozy",
+                label: "Cần thư giãn, giảm căng thẳng sau giờ làm",
+                icon: "fa-leaf",
+                hint: "Hợp Tinh dầu gỗ trầm, Nến thơm, Trà hoa",
+              },
+            ],
+          };
+        }
+        const step3 = { key: "personality", short: "Phong cách", ...step3Cfg };
+
+        // Bước 4: Điểm nhấn chi tiết (phụ thuộc Phong cách ở Bước 3)
+        let step4Cfg;
+        if (pers === "cozy") {
+          step4Cfg = {
+            title:
+              "Hương vị và trải nghiệm thư giãn nào hợp với người ấy nhất?",
+            subtitle: "Phân loại chi tiết cho phong cách Thư giãn & An yên",
+            options: [
+              {
+                val: "floral_tea",
+                label: "Nến hoa hồng & Trà hoa cúc chi dịu nhẹ",
+                icon: "fa-mug-hot",
+                hint: "Hương hoa êm dịu, dễ ngủ & thanh nhiệt",
+              },
+              {
+                val: "woody_spa",
+                label: "Tinh dầu gỗ trầm & Muối tắm thảo mộc",
+                icon: "fa-droplet",
+                hint: "Thư giãn chuẩn spa ngay trong phòng",
+              },
+              {
+                val: "warm_drink",
+                label: "Cốc sứ Minimalist kèm Trà / Socola nhâm nhi",
+                icon: "fa-cookie-bite",
+                hint: "Góc thưởng trà buổi sáng & tối ấm cúng",
+              },
+            ],
+          };
+        } else if (pers === "romantic" || pers === "sweet") {
+          step4Cfg = {
+            title:
+              "Điểm nhấn cảm xúc nào bạn muốn đặt làm tâm điểm của hộp quà?",
+            subtitle: "Dành riêng cho phong cách Lãng mạn & Ngọt ngào",
+            options: [
+              {
+                val: "light_music",
+                label: "Ánh sáng & Giai điệu (Cầu pha lê 3D, Hộp nhạc)",
+                icon: "fa-star",
+                hint: "Mở hộp ra là lung linh & vang giai điệu",
+              },
+              {
+                val: "plush_sweet",
+                label: "Ngọt ngào & Ấm áp (Gấu bông len, Socola)",
+                icon: "fa-heart",
+                hint: "Đáng yêu, dễ thương & đầy vị ngọt",
+              },
+              {
+                val: "keepsake",
+                label: "Kỷ niệm đậm chất thơ (Hoa khô, Sổ tay, Dấu sáp)",
+                icon: "fa-book-open",
+                hint: "Lưu giữ kỷ vật và những trang viết tay",
+              },
+            ],
+          };
+        } else if (pers === "elegant") {
+          step4Cfg = {
+            title: "Món quà chủ đạo mang nét sang trọng bạn muốn ưu tiên?",
+            subtitle: "Tôn lên sự tinh tế và đẳng cấp của người nhận",
+            options: [
+              {
+                val: "watch_scent",
+                label: "Đồng hồ dây da & Nước hoa mini 15ml",
+                icon: "fa-clock",
+                hint: "Cặp đôi quà tặng cao cấp, giá trị bền lâu",
+              },
+              {
+                val: "scent_fashion",
+                label: "Nước hoa mini, Khăn len hoặc Túi linen",
+                icon: "fa-spray-can-sparkles",
+                hint: "Dịu dàng, cuốn hút và thanh lịch",
+              },
+              {
+                val: "desk_luxury",
+                label: "Bút máy viền vàng & Sổ tay cổ điển",
+                icon: "fa-feather-pointed",
+                hint: "Tinh tế cho người yêu chữ viết",
+              },
+            ],
+          };
+        } else if (pers === "professional") {
+          step4Cfg = {
+            title: "Bộ vật phẩm công sở nào phù hợp nhất với người nhận?",
+            subtitle: "Dành riêng cho phong cách Chỉn chu & Chuyên nghiệp",
+            options: [
+              {
+                val: "desk_luxury",
+                label: "Bút máy viền vàng, Sổ tay da & Giá đỡ gỗ",
+                icon: "fa-pen-nib",
+                hint: "Lịch lãm, trang trọng trên bàn làm việc",
+              },
+              {
+                val: "watch_scent",
+                label: "Đồng hồ dây da hoặc Nước hoa mini thanh lịch",
+                icon: "fa-clock",
+                hint: "Phù hợp dịp thăng chức, sinh nhật sếp/đối tác",
+              },
+              {
+                val: "daily_carry",
+                label: "Bình giữ nhiệt & Cốc sứ văn phòng",
+                icon: "fa-mug-hot",
+                hint: "Thiết thực, sử dụng mỗi ngày ở công ty",
+              },
+            ],
+          };
+        } else {
+          step4Cfg = {
+            title: "Nhóm vật phẩm ứng dụng nào người ấy sẽ dùng mỗi ngày?",
+            subtitle: "Tối ưu tính thiết thực theo phong cách bạn đã chọn",
+            options: [
+              {
+                val: "daily_carry",
+                label: "Đồ mang theo mỗi ngày (Bình giữ nhiệt, Túi vải)",
+                icon: "fa-bag-shopping",
+                hint: "Đồng hành khi đi học, đi làm hoặc dạo phố",
+              },
+              {
+                val: "desk_decor",
+                label: "Góc bàn xinh (Cây mini, Giá đỡ gỗ, Lịch/Lót ly)",
+                icon: "fa-seedling",
+                hint: "Làm mới góc học tập & bàn làm việc",
+              },
+              {
+                val: "accessory_mix",
+                label: "Phụ kiện nhỏ xinh (Kẹp tóc, Gương, Móc khóa, Vớ)",
+                icon: "fa-gift",
+                hint: "Nhiều món nhỏ xinh mở ra đầy bất ngờ",
+              },
+            ],
+          };
+        }
+        const step4 = { key: "detail_focus", short: "Điểm nhấn", ...step4Cfg };
+
+        // Bước 5: Kiểu vỏ hộp (gợi ý mô tả theo điểm nhấn đã chọn)
+        const step5 = {
+          key: "box_style",
+          short: "Vỏ hộp",
+          title:
+            "Phong cách vỏ hộp nào hợp với tinh thần món quà bạn vừa chọn?",
+          subtitle: "Vỏ hộp tạo ấn tượng đầu tiên ngay khi người nhận chạm tay",
           options: [
             {
-              val: "anniversary",
-              label: "Kỷ niệm tình yêu / Tỏ tình",
-              icon: "fa-champagne-glasses",
+              val: "box-wood",
+              label: "Hộp Gỗ Vintage khóa đồng cổ điển (80.000đ)",
+              icon: "fa-box-archive",
+              hint:
+                det === "watch_scent" || det === "light_music"
+                  ? "Rất hợp với Đồng hồ, Nước hoa & Cầu pha lê 3D"
+                  : "Chắc chắn, sang trọng và có thể tái sử dụng",
             },
             {
-              val: "selfcare",
-              label: "Sinh nhật / Chúc sức khỏe",
-              icon: "fa-cake-candles",
+              val: "box-clear",
+              label: "Hộp Nắp Trong Mica cao cấp (60.000đ)",
+              icon: "fa-cube",
+              hint: "Khoe trọn vẹn nến thơm, bình giữ nhiệt & hoa bên trong",
             },
             {
-              val: "thanks",
-              label: "Cảm ơn / Quà tặng bất ngờ",
-              icon: "fa-envelope-open-text",
+              val: "box-kraft",
+              label: "Hộp Bìa Kraft Eco thắt dây gai (40.000đ)",
+              icon: "fa-box",
+              hint: "Mộc mạc, nhẹ nhàng & tối ưu ngân sách",
+            },
+            {
+              val: "box-design",
+              label: "Hộp Design riêng — In ảnh & Khắc tên (150.000đ)",
+              icon: "fa-image",
+              hint: "Độc bản 100% với ảnh kỷ niệm & lời chúc trên nắp hộp",
             },
           ],
-        },
-        {
-          key: "style",
-          title: "Phong cách người ấy yêu thích nhất?",
-          options: [
+        };
+
+        // Bước 6: Ngân sách (lọc các mốc khả thi theo Bước 4 & Bước 5)
+        let budgetOptions;
+        let budgetSubtitle =
+          "Các mốc ngân sách được lọc để phù hợp với vỏ hộp & điểm nhấn bạn đã chọn";
+        if (det === "watch_scent" && box === "box-design") {
+          budgetSubtitle =
+            "Hộp Design riêng (150k) kết hợp Đồng hồ / Nước hoa nên ngân sách phù hợp từ 450.000đ";
+          budgetOptions = [
             {
-              val: "romantic",
-              label: "Lãng mạn, lung linh & lưu giữ kỷ niệm",
-              icon: "fa-wand-magic-sparkles",
+              val: "mid",
+              label: "Khoảng 450.000đ – 550.000đ",
+              icon: "fa-wallet",
+              hint: "Hộp Design in ảnh + 1 món chủ đạo (Đồng hồ hoặc Nước hoa)",
             },
-            {
-              val: "relax",
-              label: "Nhẹ nhàng, thích nến thơm & trà thư giãn",
-              icon: "fa-spa",
-            },
-            {
-              val: "practical",
-              label: "Thanh lịch, phụ kiện tiện ích dùng mỗi ngày",
-              icon: "fa-gem",
-            },
-          ],
-        },
-        {
-          key: "budget",
-          title: "Ngân sách dự kiến cho hộp quà?",
-          options: [
-            { val: "under200", label: "Dưới 200.000đ", icon: "fa-coins" },
-            { val: "mid", label: "Từ 200.000đ – 400.000đ", icon: "fa-wallet" },
             {
               val: "high",
-              label: "Trên 400.000đ (Set cao cấp)",
+              label: "Từ 600.000đ trở lên",
               icon: "fa-crown",
+              hint: "Hộp Design in ảnh + Trọn bộ Đồng hồ & Nước hoa mini",
             },
-          ],
-        },
-        {
-          key: "note",
-          title: "Bạn có muốn đính kèm thiệp viết tay miễn phí?",
-          options: [
+          ];
+        } else if (det === "watch_scent") {
+          budgetSubtitle =
+            "Nhóm Đồng hồ & Nước hoa mini là dòng cao cấp nên mức giá khởi điểm từ 350.000đ";
+          budgetOptions = [
             {
-              val: "yes",
-              label: "Có, chuẩn bị giúp mình thiệp hoa khô viết tay",
-              icon: "fa-feather-pointed",
+              val: "mid",
+              label: "Khoảng 350.000đ – 480.000đ",
+              icon: "fa-wallet",
+              hint: "Gồm 1 món chủ đạo (Đồng hồ hoặc Nước hoa) + hộp & món nhỏ",
             },
             {
-              val: "print",
-              label: "Mình muốn tự thiết kế & in ảnh lên nắp hộp",
-              icon: "fa-image",
+              val: "high",
+              label: "Từ 500.000đ trở lên",
+              icon: "fa-crown",
+              hint: "Trọn bộ Đồng hồ + Nước hoa hoặc Set Timeless Luxury",
             },
-          ],
-        },
-      ];
-      let finderStepIdx = 0;
-      let finderAnswers = {};
+          ];
+        } else if (box === "box-design") {
+          budgetSubtitle =
+            "Vỏ hộp Design in ảnh riêng có giá 150.000đ nên tổng hộp quà hoàn chỉnh từ 250.000đ";
+          budgetOptions = [
+            {
+              val: "mid",
+              label: "Từ 250.000đ – 420.000đ",
+              icon: "fa-wallet",
+              hint: "Hộp Design riêng + 2 đến 3 vật phẩm tinh gọn",
+            },
+            {
+              val: "high",
+              label: "Trên 420.000đ",
+              icon: "fa-crown",
+              hint: "Hộp Design riêng + combo quà đầy đặn cao cấp",
+            },
+          ];
+        } else {
+          budgetOptions = [
+            {
+              val: "under200",
+              label: "Dưới 250.000đ",
+              icon: "fa-coins",
+              hint: "Gọn xinh, tinh tế (Set Petite 190k hoặc tự mix 2–3 món)",
+            },
+            {
+              val: "mid",
+              label: "Từ 250.000đ – 450.000đ",
+              icon: "fa-wallet",
+              hint: "Phổ biến nhất — hộp quà cân đối 3–4 vật phẩm",
+            },
+            {
+              val: "high",
+              label: "Trên 450.000đ",
+              icon: "fa-crown",
+              hint: "Hộp quà lớn đầy ắp vật phẩm nổi bật",
+            },
+          ];
+        }
+        const step6 = {
+          key: "budget",
+          short: "Ngân sách",
+          title: "Ngân sách dự kiến cho toàn bộ hộp quà của bạn?",
+          subtitle: budgetSubtitle,
+          options: budgetOptions,
+        };
+
+        // Bước 7: Phong cách thiệp tay (thay đổi theo Người nhận)
+        const step7 = {
+          key: "card_style",
+          short: "Thiệp tay",
+          title:
+            rec === "lover"
+              ? "Bạn muốn trao gửi lời nhắn yêu thương trên tấm thiệp thế nào?"
+              : "Bạn muốn hoàn thiện tấm thiệp hoa khô miễn phí ra sao?",
+          subtitle:
+            "Mọi hộp quà tại MoCuaTraiTim đều được tặng kèm thiệp viết tay",
+          options:
+            rec === "lover"
+              ? [
+                  {
+                    val: "handwritten",
+                    label: "Nhờ shop viết tay lời chúc lãng mạn gợi ý sẵn",
+                    icon: "fa-feather-pointed",
+                    hint: "Tự động điền sẵn mẫu lời chúc ngọt ngào vào Studio",
+                  },
+                  {
+                    val: "custom_quote",
+                    label: "Ghi ngắn gọn lời nhắn riêng & ký tên hai đứa",
+                    icon: "fa-heart",
+                    hint: "Tinh tế, chân thành và đúng chất riêng",
+                  },
+                  {
+                    val: "self_write",
+                    label: "Gửi kèm phôi thiệp trống để mình tự tay viết",
+                    icon: "fa-pen",
+                    hint: "Nét chữ của chính bạn luôn là điều đặc biệt nhất",
+                  },
+                ]
+              : [
+                  {
+                    val: "handwritten",
+                    label: "Nhờ shop viết tay lời chúc ấm áp theo đúng dịp",
+                    icon: "fa-feather-pointed",
+                    hint: "Tự động gợi ý lời chúc chuẩn mực vào Studio",
+                  },
+                  {
+                    val: "custom_quote",
+                    label: "Ghi tên người nhận & lời chúc ngắn gọn trang trọng",
+                    icon: "fa-envelope-open-text",
+                    hint: "Lịch sự, rõ ràng và chỉn chu",
+                  },
+                  {
+                    val: "self_write",
+                    label: "Gửi kèm phôi thiệp trống để mình tự viết",
+                    icon: "fa-pen",
+                    hint: "Chủ động viết tay khi nhận hộp quà",
+                  },
+                ],
+        };
+
+        return [step1, step2, step3, step4, step5, step6, step7];
+      }
+
+      function sanitizeFinderAnswers() {
+        let changed = true;
+        while (changed) {
+          changed = false;
+          const steps = getFinderSteps(finderAnswers);
+          for (const st of steps) {
+            const cur = finderAnswers[st.key];
+            if (cur && !st.options.some((o) => o.val === cur)) {
+              delete finderAnswers[st.key];
+              changed = true;
+              break;
+            }
+          }
+        }
+      }
+
+      function selectFinderOption(key, val) {
+        finderAnswers[key] = val;
+        sanitizeFinderAnswers();
+        renderFinderQuestion();
+      }
+
+      function jumpFinderStep(idx) {
+        const steps = getFinderSteps(finderAnswers);
+        if (idx >= 0 && idx < steps.length) {
+          finderStepIdx = idx;
+          renderFinderQuestion();
+        }
+      }
 
       function renderFinderQuestion() {
-        const step = FINDER_STEPS[finderStepIdx];
+        sanitizeFinderAnswers();
+        const steps = getFinderSteps(finderAnswers);
+        if (finderStepIdx >= steps.length) finderStepIdx = steps.length - 1;
+        const step = steps[finderStepIdx];
+
         document.getElementById("finder-step-label").innerText =
-          `Bước ${finderStepIdx + 1} / ${FINDER_STEPS.length}`;
+          `Bước ${finderStepIdx + 1} / ${steps.length}`;
         document.getElementById("finder-progress").style.width =
-          `${((finderStepIdx + 1) / FINDER_STEPS.length) * 100}%`;
+          `${Math.round(((finderStepIdx + 1) / steps.length) * 100)}%`;
+
+        const chipsEl = document.getElementById("finder-context-chips");
+        if (chipsEl) {
+          const prevChips = [];
+          for (let i = 0; i < finderStepIdx; i++) {
+            const ps = steps[i];
+            const val = finderAnswers[ps.key];
+            const opt = ps.options.find((o) => o.val === val);
+            if (opt) {
+              prevChips.push(
+                `<button type="button" onclick="jumpFinderStep(${i})" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream border border-warmBorder hover:border-dustyRose text-[11px] text-darkBrown transition-colors"><span class="text-mutedBrown">${ps.short}:</span> <strong class="text-dustyRose">${opt.label}</strong></button>`,
+              );
+            }
+          }
+          if (prevChips.length) {
+            chipsEl.innerHTML = prevChips.join("");
+            chipsEl.classList.remove("hidden");
+            chipsEl.classList.add("flex");
+          } else {
+            chipsEl.innerHTML = "";
+            chipsEl.classList.add("hidden");
+            chipsEl.classList.remove("flex");
+          }
+        }
+
         document.getElementById("finder-question-area").innerHTML = `
-        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-darkBrown mb-5">${step.title}</h3>
+        <div class="mb-5">
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-darkBrown leading-snug">${step.title}</h3>
+          ${step.subtitle ? `<p class="text-xs text-mutedBrown mt-1.5">${step.subtitle}</p>` : ""}
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           ${step.options
             .map((opt) => {
               const selected = finderAnswers[step.key] === opt.val;
               return `
-              <button type="button" aria-pressed="${selected}" onclick="finderAnswers['${step.key}']='${opt.val}'; renderFinderQuestion();"
-                class="gift-finder-option p-4 rounded-2xl border-2 text-left text-sm font-semibold flex items-center gap-3 ${selected ? "border-dustyRose bg-softRose text-deepPlum" : "border-warmBorder bg-cream/70 hover:bg-beige/70 text-darkBrown"}">
-                <span class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${selected ? "bg-dustyRose text-white" : "bg-white text-dustyRose border border-warmBorder"}">
+              <button type="button" aria-pressed="${selected}" onclick="selectFinderOption('${step.key}', '${opt.val}')"
+                class="gift-finder-option p-4 rounded-2xl border-2 text-left flex items-start gap-3 ${selected ? "border-dustyRose bg-softRose text-deepPlum" : "border-warmBorder bg-cream/70 hover:bg-beige/70 text-darkBrown"}">
+                <span class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${selected ? "bg-dustyRose text-white" : "bg-white text-dustyRose border border-warmBorder"}">
                   <i class="fa-solid ${opt.icon || "fa-gift"} text-xs"></i>
                 </span>
-                <span>${opt.label}</span>
+                <span class="min-w-0">
+                  <span class="block text-sm font-semibold leading-snug">${opt.label}</span>
+                  ${opt.hint ? `<span class="block text-[11px] text-mutedBrown font-normal mt-1 leading-relaxed">${opt.hint}</span>` : ""}
+                </span>
               </button>
             `;
             })
@@ -7715,7 +8228,7 @@
         document.getElementById("finder-next").disabled =
           !finderAnswers[step.key];
         document.getElementById("finder-next").innerText =
-          finderStepIdx === FINDER_STEPS.length - 1
+          finderStepIdx === steps.length - 1
             ? "Xem Gợi Ý Quà Tặng"
             : "Tiếp theo";
       }
@@ -7727,58 +8240,406 @@
         }
       }
 
+      function scorePremadeBox(box, ans) {
+        let score = 50;
+        const reasons = [];
+
+        if (ans.budget === "under200") {
+          if (box.price <= 250000) {
+            score += 40;
+            reasons.push("đúng ngân sách dưới 250k");
+          } else if (box.price <= 310000) score += 10;
+          else score -= 35;
+        } else if (ans.budget === "mid") {
+          if (box.price >= 250000 && box.price <= 450000) {
+            score += 35;
+            reasons.push("vừa vặn ngân sách tầm trung");
+          } else if (box.price < 250000) score += 12;
+          else score -= 18;
+        } else if (ans.budget === "high") {
+          if (box.price >= 400000) {
+            score += 35;
+            reasons.push("tầm giá cao cấp đầy đặn");
+          } else score += 8;
+        }
+
+        if (box.id === "shop-petite") {
+          if (["thanks", "cheerup", "just_because"].includes(ans.occasion)) {
+            score += 22;
+            reasons.push("nhỏ xinh cho dịp tri ân");
+          }
+          if (
+            ["cute", "cozy"].includes(ans.personality) ||
+            ans.detail_focus === "floral_tea"
+          )
+            score += 18;
+          if (ans.box_style === "box-kraft") score += 15;
+        }
+        if (box.id === "shop-sweet-love") {
+          if (ans.recipient === "lover") {
+            score += 24;
+            reasons.push("cực hợp tặng người thương");
+          }
+          if (["romantic", "sweet"].includes(ans.personality)) score += 20;
+          if (["light_music", "plush_sweet"].includes(ans.detail_focus)) {
+            score += 22;
+            reasons.push("có Cầu pha lê 3D & Gấu len");
+          }
+          if (ans.box_style === "box-wood") score += 12;
+        }
+        if (box.id === "shop-melody") {
+          if (ans.recipient === "lover" || ans.occasion === "anniversary") {
+            score += 24;
+            reasons.push("đậm chất kỷ niệm lãng mạn");
+          }
+          if (["light_music", "plush_sweet"].includes(ans.detail_focus)) {
+            score += 24;
+            reasons.push("có Hộp nhạc gỗ + Cầu 3D + Socola");
+          }
+          if (ans.box_style === "box-wood") score += 14;
+        }
+        if (box.id === "shop-selfcare") {
+          if (
+            ans.personality === "cozy" ||
+            ["family", "colleague"].includes(ans.recipient) ||
+            ["health", "cheerup"].includes(ans.occasion)
+          ) {
+            score += 25;
+            reasons.push("thiên về thư giãn & chăm sóc sức khỏe");
+          }
+          if (["floral_tea", "warm_drink"].includes(ans.detail_focus)) {
+            score += 24;
+            reasons.push("gồm Nến thơm + Trà hoa + Cốc sứ");
+          }
+          if (ans.box_style === "box-clear") score += 14;
+        }
+        if (box.id === "shop-watch") {
+          if (["elegant", "professional"].includes(ans.personality)) {
+            score += 28;
+            reasons.push("thanh lịch, sang trọng");
+          }
+          if (["watch_scent", "scent_fashion"].includes(ans.detail_focus)) {
+            score += 32;
+            reasons.push("đúng combo Đồng hồ & Nước hoa mini");
+          }
+          if (["promotion", "anniversary"].includes(ans.occasion)) score += 18;
+        }
+        if (box.id === "shop-pastel") {
+          if (["practical", "cute"].includes(ans.personality)) {
+            score += 24;
+            reasons.push("tiện ích dùng hằng ngày");
+          }
+          if (ans.detail_focus === "daily_carry") {
+            score += 30;
+            reasons.push("có Bình giữ nhiệt & Túi canvas");
+          }
+          if (ans.recipient === "bestie") score += 16;
+        }
+
+        const pct = Math.min(99, Math.max(68, Math.round(score)));
+        return {
+          box,
+          score,
+          pct,
+          reason: reasons.slice(0, 2).join(" • ") || box.occasionLabel,
+        };
+      }
+
+      function buildFinderCustomCombo(ans) {
+        const isDesignBox = ans.box_style === "box-design";
+        const boxModeChoice = isDesignBox ? "custom" : "basic";
+        const boxObj = isDesignBox
+          ? {
+              id: "box-design",
+              name: "Hộp Design In Ảnh & Khắc Tên",
+              price: CUSTOM_BOX_PRICE,
+              capacity: 7,
+              img: getBoxPhoto(BOX_STYLES[2]),
+            }
+          : BOX_STYLES.find((b) => b.id === ans.box_style) || BOX_STYLES[0];
+
+        const colorMap = {
+          lover: ans.personality === "elegant" ? "burgundy" : "pink",
+          bestie: ans.personality === "cozy" ? "mint" : "pink",
+          family: "cream",
+          colleague: "charcoal",
+        };
+        const colorId = colorMap[ans.recipient] || "pink";
+
+        const priorityIdsByFocus = {
+          floral_tea: [
+            "item-candle",
+            "item-tea",
+            "dried-flower-mini-bouquet",
+            "item-mug",
+          ],
+          woody_spa: [
+            "item-diffuser",
+            "item-bathsalt",
+            "item-tea",
+            "cork-coaster",
+          ],
+          warm_drink: [
+            "item-mug",
+            "item-tea",
+            "item-chocolate",
+            "woven-rattan-coaster-set",
+          ],
+          light_music: [
+            "item-crystal-ball",
+            "item-music-box",
+            "item-chocolate",
+            "item-bear",
+          ],
+          plush_sweet: [
+            "item-bear",
+            "item-chocolate",
+            "dried-flower-mini-bouquet",
+            "item-crystal-ball",
+          ],
+          keepsake: [
+            "item-notebook",
+            "botanical-wax-seal-stamp",
+            "dried-flower-mini-bouquet",
+            "item-music-box",
+          ],
+          watch_scent: [
+            "item-watch",
+            "item-perfume",
+            "linen-gift-pouch",
+            "dried-flower-mini-bouquet",
+          ],
+          scent_fashion: [
+            "item-perfume",
+            "item-scarf",
+            "linen-gift-pouch",
+            "item-hairclip",
+          ],
+          desk_luxury: [
+            "black-gold-fountain-pen",
+            "item-notebook",
+            "walnut-desk-phone-stand",
+            "item-mug",
+          ],
+          daily_carry: [
+            "item-thermos",
+            "item-tote-bag",
+            "white-minimalist-socks",
+            "linen-gift-pouch",
+          ],
+          desk_decor: [
+            "mini-ceramic-succulent-pot",
+            "walnut-desk-phone-stand",
+            "crystal-calendar",
+            "cork-coaster",
+          ],
+          accessory_mix: [
+            "item-hairclip",
+            "daisy-compact-mirror",
+            "cat-embroidered-keychain",
+            "item-bear",
+          ],
+        };
+
+        const candidateIds =
+          priorityIdsByFocus[ans.detail_focus] ||
+          priorityIdsByFocus.light_music;
+        const maxBudget =
+          ans.budget === "under200"
+            ? 245000
+            : ans.budget === "mid"
+              ? 480000
+              : 950000;
+
+        let usedVol = 0;
+        let runningTotal = boxObj.price;
+        const picked = [];
+
+        for (const id of candidateIds) {
+          const item = GIFT_ITEMS.find((g) => g.id === id);
+          if (!item) continue;
+          if (
+            usedVol + item.vol <= boxObj.capacity &&
+            (picked.length === 0 || runningTotal + item.price <= maxBudget)
+          ) {
+            picked.push(item);
+            usedVol += item.vol;
+            runningTotal += item.price;
+          }
+          if (picked.length >= 3 && ans.budget !== "high") break;
+        }
+
+        if (picked.length < 2) {
+          const extras = GIFT_ITEMS.filter(
+            (g) => !picked.includes(g) && g.price <= 95000 && g.vol === 1,
+          );
+          for (const ex of extras) {
+            if (
+              usedVol + ex.vol <= boxObj.capacity &&
+              runningTotal + ex.price <= maxBudget
+            ) {
+              picked.push(ex);
+              usedVol += ex.vol;
+              runningTotal += ex.price;
+            }
+            if (picked.length >= 2) break;
+          }
+        }
+
+        const cardTemplates = {
+          lover: {
+            to: "Gửi Người thương,",
+            message:
+              ans.occasion === "anniversary"
+                ? "Cảm ơn em/anh đã luôn đồng hành cùng nhau qua thật nhiều kỷ niệm đẹp. Mong mọi ngày sau này của chúng ta đều dịu dàng như hôm nay!"
+                : "Chúc người thương của anh/em luôn rạng rỡ, bình an và mỉm cười thật nhiều khi mở hộp quà nhỏ này nhé!",
+            from: "Thương gửi",
+          },
+          bestie: {
+            to: "Gửi Bạn thân yêu quý,",
+            message:
+              ans.occasion === "cheerup"
+                ? "Mọi áp lực rồi sẽ qua thôi, dành chút thời gian nghỉ ngơi và tự thưởng cho bản thân với hộp quà nhỏ này nha. Luôn có tớ ở đây!"
+                : "Cảm ơn cậu vì đã luôn là tri kỷ tuyệt vời nhất. Chúc cậu mỗi ngày đều tràn ngập niềm vui và may mắn!",
+            from: "Bạn thân của cậu",
+          },
+          family: {
+            to: "Kính gửi người thân yêu,",
+            message:
+              "Chúc gia đình mình luôn thật nhiều sức khỏe, bình an và có những phút giây thật thư thái bên tách trà ấm áp.",
+            from: "Con / Em gửi tặng",
+          },
+          colleague: {
+            to: "Trân trọng gửi tặng,",
+            message:
+              ans.occasion === "farewell"
+                ? "Cảm ơn những kỷ niệm và sự hỗ trợ quý báu trong suốt thời gian qua. Chúc anh/chị chặng đường mới luôn thuận lợi và thành công!"
+                : "Kính chúc anh/chị nhiều sức khỏe, niềm vui và gặt hái thêm nhiều thành công mới!",
+            from: "Trân trọng",
+          },
+        };
+
+        return {
+          boxMode: boxModeChoice,
+          boxId: boxObj.id,
+          boxName: boxObj.name,
+          boxPrice: boxObj.price,
+          boxImg: boxObj.img || getBoxPhoto(BOX_STYLES[0]),
+          colorId,
+          shapeId: "square",
+          sizeKey: "size-m",
+          items: picked,
+          totalPrice: runningTotal,
+          card: cardTemplates[ans.recipient] || cardTemplates.lover,
+        };
+      }
+
+      function applyFinderComboToStudio() {
+        if (!lastFinderCombo) return;
+        boxMode = lastFinderCombo.boxMode;
+        if (boxMode === "custom") {
+          selectedColorId = lastFinderCombo.colorId || "pink";
+          selectedShapeId = lastFinderCombo.shapeId || "square";
+          selectedSizeKey = lastFinderCombo.sizeKey || "size-m";
+          document.getElementById("box-size-select").value = selectedSizeKey;
+          renderCustomBoxControls();
+        } else {
+          selectedBoxId = lastFinderCombo.boxId || "box-wood";
+          renderBasicBoxes();
+        }
+
+        selectedItems = {};
+        lastFinderCombo.items.forEach((it) => {
+          selectedItems[`${it.id}::0`] = 1;
+        });
+
+        if (finderAnswers.card_style === "self_write") {
+          document.getElementById("card-to").value = "";
+          document.getElementById("card-message").value = "";
+          document.getElementById("card-from").value = "";
+        } else if (lastFinderCombo.card) {
+          document.getElementById("card-to").value = lastFinderCombo.card.to;
+          document.getElementById("card-message").value =
+            lastFinderCombo.card.message;
+          document.getElementById("card-from").value =
+            lastFinderCombo.card.from;
+        }
+        updateLetterPreview();
+
+        switchBoxMode(boxMode);
+        renderGiftItemsGrid();
+        renderBuilderSummary();
+        saveDesignState();
+        navigateTo("design");
+        showToast("Đã nạp combo gợi ý vào Studio! Bạn có thể tùy chỉnh thêm.");
+      }
+
+      function addFinderComboDirectToCart() {
+        if (!lastFinderCombo) return;
+        const itemNames = lastFinderCombo.items.map((it) => `${it.name} (x1)`);
+        cart.push({
+          uid: "finder-" + Date.now(),
+          name: `Hộp Quà Gợi Ý (${lastFinderCombo.boxName})`,
+          price: lastFinderCombo.totalPrice,
+          qty: 1,
+          img: lastFinderCombo.boxImg,
+          details: `Vỏ hộp: ${lastFinderCombo.boxName} • Quà bên trong: ${itemNames.join(", ")}`,
+          letter:
+            finderAnswers.card_style !== "self_write"
+              ? lastFinderCombo.card
+              : { to: "", message: "", from: "" },
+        });
+        saveCart();
+        toggleCart(true);
+        showToast("Đã thêm hộp quà gợi ý vào giỏ hàng!");
+      }
+
       function finderNext() {
-        if (finderStepIdx < FINDER_STEPS.length - 1) {
+        const steps = getFinderSteps(finderAnswers);
+        if (finderStepIdx < steps.length - 1) {
           finderStepIdx++;
           renderFinderQuestion();
         } else {
           document.getElementById("finder-quiz").classList.add("hidden");
           document.getElementById("finder-results").classList.remove("hidden");
 
-          const budgetMatchers = {
-            under200: (p) => p.price <= 200000,
-            mid: (p) => p.price > 200000 && p.price <= 400000,
-            high: (p) => p.price > 400000,
-          };
-          const matchBudget =
-            budgetMatchers[finderAnswers.budget] || (() => true);
-          const byBudget = PREMADE_BOXES.filter(matchBudget);
-          const byBudgetAndOccasion = byBudget.filter(
-            (p) => p.occasion === finderAnswers.occasion,
-          );
-          const finalMatches = byBudgetAndOccasion.length
-            ? byBudgetAndOccasion
-            : byBudget.length
-              ? byBudget
-              : PREMADE_BOXES.slice(0, 2);
-
-          const getOptLabel = (key) => {
-            const st = FINDER_STEPS.find((s) => s.key === key);
-            const opt = st?.options.find((o) => o.val === finderAnswers[key]);
-            return opt ? opt.label : finderAnswers[key] || "";
-          };
-          const budgetNote =
-            byBudget.length && !byBudgetAndOccasion.length
-              ? ` (Các set đúng dịp bạn chọn hiện có giá từ 300.000đ, gợi ý bên dưới ưu tiên đúng ngân sách ${getOptLabel("budget")})`
-              : "";
-
+          const pills = steps
+            .map((st) => {
+              const opt = st.options.find(
+                (o) => o.val === finderAnswers[st.key],
+              );
+              return opt
+                ? `<span class="px-3 py-1 rounded-full bg-cream border border-warmBorder text-[11px]"><span class="text-mutedBrown">${st.short}:</span> <strong class="text-darkBrown">${opt.label}</strong></span>`
+                : "";
+            })
+            .join("");
+          document.getElementById("finder-answers-pills").innerHTML = pills;
           document.getElementById("finder-result-summary").innerText =
-            `Dựa trên phong cách "${getOptLabel("style")}" và ngân sách "${getOptLabel("budget")}" bạn đã chọn${budgetNote}:`;
+            "Kết quả được phân tích từ toàn bộ 7 câu trả lời liên kết của bạn:";
 
+          const rankedBoxes = PREMADE_BOXES.map((b) =>
+            scorePremadeBox(b, finderAnswers),
+          )
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 2);
 
           document.getElementById("finder-premade-results").innerHTML =
-            finalMatches
+            rankedBoxes
               .map(
-                (p) => `
+                ({ box: p, pct, reason }) => `
           <div class="p-5 rounded-2xl bg-cream border border-warmBorder flex gap-4 items-center">
             <img src="${getSetBoxPhoto(p)}" alt="${p.name}" class="w-24 h-24 rounded-xl object-cover shrink-0 border border-white" ${imgFallbackAttr(p.name)} />
-            <div class="space-y-1.5">
-              <span class="text-[11px] font-bold text-dustyRose">${p.occasionLabel}</span>
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-softRose text-dustyRose text-[10px] font-bold">Hợp ${pct}%</span>
+                <span class="text-[11px] font-semibold text-mutedBrown">${p.occasionLabel}</span>
+              </div>
               <h4 class="font-serif text-xl font-bold text-darkBrown">${p.name}</h4>
+              <p class="text-[11px] text-sageSuccess font-semibold">✓ ${reason}</p>
               <p class="text-xs text-mutedBrown line-clamp-2">${p.shortDesc}</p>
               <div class="flex items-center gap-3 pt-1">
                 <span class="font-serif font-bold text-dustyRose tabular-nums">${formatVND(p.price)}</span>
-                <button type="button" onclick="addShopToCart('${p.id}'); toggleCart(true);" class="btn-primary-boutique px-4 py-1.5 rounded-full text-xs font-bold">Chọn Set Này</button>
+                <button type="button" onclick="addShopToCart('${p.id}')" class="btn-primary-boutique px-4 py-1.5 rounded-full text-xs font-bold">Chọn Set Này</button>
               </div>
             </div>
           </div>
@@ -7786,13 +8647,50 @@
               )
               .join("");
 
+          lastFinderCombo = buildFinderCustomCombo(finderAnswers);
           document.getElementById("finder-custom-result").innerHTML = `
-          <div class="p-6 rounded-2xl bg-gradient-to-r from-beige to-softRose/60 border border-dustyRose/30 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h4 class="font-serif text-xl font-bold text-darkBrown">Hoặc tự phối hộp quà mang dấu ấn riêng của bạn!</h4>
-              <p class="text-xs text-mutedBrown mt-0.5">Chọn vỏ hộp, tự do mix các món quà và khắc tên lên nắp hộp tại Studio.</p>
+          <div class="p-6 rounded-3xl bg-gradient-to-br from-cream via-beige/60 to-softRose/45 border border-dustyRose/35 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-champagne">Đề xuất phối hộp riêng theo câu trả lời của bạn</span>
+                <h4 class="font-serif text-2xl font-bold text-darkBrown mt-0.5">${lastFinderCombo.boxName}</h4>
+              </div>
+              <span class="font-serif text-2xl font-bold text-dustyRose tabular-nums">${formatVND(lastFinderCombo.totalPrice)}</span>
             </div>
-            <button type="button" onclick="navigateTo('design')" class="px-6 py-3 rounded-full bg-deepPlum hover:bg-dustyRose text-white text-xs font-bold transition-colors">Mở Studio Thiết Kế</button>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${lastFinderCombo.items
+                .map(
+                  (it) => `
+                <div class="p-3 rounded-2xl bg-white border border-warmBorder flex items-center gap-2.5 text-xs">
+                  <img src="${getVariantPhoto(it, 0)}" alt="${it.name}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-warmBorder" ${imgFallbackAttr(it.name)} />
+                  <div class="min-w-0">
+                    <p class="font-bold text-darkBrown line-clamp-2 leading-snug">${it.name}</p>
+                    <p class="text-dustyRose font-bold mt-0.5 tabular-nums">${formatVND(it.price)}</p>
+                  </div>
+                </div>
+              `,
+                )
+                .join("")}
+            </div>
+
+            ${
+              finderAnswers.card_style !== "self_write"
+                ? `<div class="p-3.5 rounded-2xl bg-white/90 border border-dashed border-champagne text-xs">
+                    <p class="font-bold text-deepPlum mb-1"><i class="fa-solid fa-feather-pointed text-champagne mr-1.5"></i>Gợi ý lời chúc cho tấm thiệp:</p>
+                    <p class="italic text-darkBrown">"${lastFinderCombo.card.to} ${lastFinderCombo.card.message}"</p>
+                  </div>`
+                : ""
+            }
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" onclick="applyFinderComboToStudio()" class="px-6 py-3 rounded-full bg-deepPlum hover:bg-dustyRose text-white text-xs font-bold transition-colors">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Đưa Combo Này Vào Studio Chỉnh Tiếp
+              </button>
+              <button type="button" onclick="addFinderComboDirectToCart()" class="btn-primary-boutique px-6 py-3 rounded-full text-xs font-bold">
+                + Thêm Thẳng Combo Vào Giỏ
+              </button>
+            </div>
           </div>
         `;
         }
@@ -7801,6 +8699,7 @@
       function finderRestart() {
         finderStepIdx = 0;
         finderAnswers = {};
+        lastFinderCombo = null;
         document.getElementById("finder-results").classList.add("hidden");
         document.getElementById("finder-quiz").classList.remove("hidden");
         renderFinderQuestion();

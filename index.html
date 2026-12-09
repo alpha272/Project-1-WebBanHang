@@ -3646,9 +3646,8 @@
           SUPABASE_CONFIG.ANON_KEY,
         );
       }
-
-      if (window.emailjs && !EMAILJS_CONFIG.PUBLIC_KEY.startsWith("DÁN_")) {
-        emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+if (window.emailjs && !EMAILJS_CONFIG.PUBLIC_KEY.startsWith("DÁN_")) {
+        emailjs.init({ publicKey: EMAILJS_CONFIG.PUBLIC_KEY });
       }
 
       /* =====================================================================
@@ -5348,7 +5347,17 @@
           customerEmail: row.customer_email,
           customerPhone: row.customer_phone,
           customerAddress: row.customer_address,
-          items: Array.isArray(row.items) ? row.items : [],
+          items: Array.isArray(row.items)
+            ? row.items
+            : typeof row.items === "string"
+              ? (() => {
+                  try {
+                    return JSON.parse(row.items);
+                  } catch (_) {
+                    return [];
+                  }
+                })()
+              : [],
           subtotal: Number(row.subtotal || row.total_amount || 0),
           rankName: row.rank_name || "",
           rankDiscount: Number(row.rank_discount || 0),
@@ -9120,7 +9129,10 @@
           return;
         }
         const itemsText = orderObj.items
-          .map((i) => `• ${i.name} (x${i.qty}) - ${formatVND(i.price * i.qty)}`)
+          .map(
+            (i) =>
+              `• ${i.name} (x${i.qty}) - ${formatVND(i.price * i.qty)}${i.details ? ` (${i.details})` : ""}`,
+          )
           .join("\n");
         try {
           await emailjs.send(
@@ -9128,18 +9140,25 @@
             EMAILJS_CONFIG.TEMPLATE_ORDER_ID,
             {
               to_email: orderObj.customerEmail,
+              to_name: orderObj.customerName,
               customer_name: orderObj.customerName,
               order_code: orderObj.orderCode,
-              order_items: itemsText,
+              order_items: itemsText || "Hộp quà MoCuaTraiTim",
+              total_price: formatVND(orderObj.totalAmount),
               total_amount: formatVND(orderObj.totalAmount),
               shipping_address: orderObj.customerAddress,
               order_status: orderObj.status,
             },
+            { publicKey: EMAILJS_CONFIG.PUBLIC_KEY },
           );
           statusEl.innerText = `✅ Đã gửi email xác nhận đơn hàng tới ${orderObj.customerEmail}!`;
         } catch (err) {
+          console.error("EmailJS error:", err);
           statusEl.innerText =
-            "⚠️ Đơn hàng đã lưu lên Cloud nhưng chưa gửi được email (kiểm tra lại EmailJS ID).";
+            "⚠️ Lỗi EmailJS [" +
+            (err?.status || "?") +
+            "]: " +
+            (err?.text || err?.message || JSON.stringify(err));
         }
       }
 
@@ -9248,6 +9267,7 @@
         }
 
         const newOrder = mapOrderRow(insertedOrder);
+        if (!newOrder.items.length) newOrder.items = dbPayload.items;
         newOrder.paymentMethod = dbPayload.payment_method;
         try {
           localStorage.setItem(
@@ -9777,14 +9797,17 @@
               EMAILJS_CONFIG.TEMPLATE_STATUS_ID,
               {
                 to_email: ord.customerEmail,
+                to_name: ord.customerName,
                 customer_name: ord.customerName,
                 order_code: ord.orderCode,
                 order_status: newStatus,
+                total_price: formatVND(ord.totalAmount),
                 total_amount: formatVND(ord.totalAmount),
               },
+              { publicKey: EMAILJS_CONFIG.PUBLIC_KEY },
             );
           } catch (err) {
-            console.warn(err);
+            console.warn("Lỗi EmailJS status:", err);
           }
         }
       }

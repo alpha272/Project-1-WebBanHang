@@ -2564,7 +2564,35 @@
           </div>
         </div>
       </section>
+      <!-- ==================== TRANG 6: ĐƠN HÀNG CỦA TÔI ==================== -->
+      <section id="page-orders" class="page-section hidden py-12 lg:py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div class="text-center max-w-2xl mx-auto space-y-2">
+            <span
+              class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne"
+              >Order Tracking</span
+            >
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-darkBrown">
+              Đơn Hàng &amp; Tra Cứu Vận Chuyển
+            </h1>
+            <p id="orders-page-subtitle" class="text-sm text-mutedBrown"></p>
+          </div>
 
+          <div class="bg-white p-4 rounded-3xl border border-warmBorder shadow-2xs">
+            <input
+              id="order-search-input"
+              type="text"
+              oninput="renderCustomerOrders()"
+              placeholder="Tìm theo mã đơn hàng (VD: MCTT-123456), tên người nhận hoặc sản phẩm..."
+              class="w-full px-4 py-3 rounded-2xl border border-warmBorder bg-cream text-xs focus:outline-none focus:border-dustyRose"
+            />
+          </div>
+
+          <div id="orders-stats" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          <div id="orders-filter-tabs" class="flex flex-wrap gap-2"></div>
+          <div id="customer-orders-list" class="space-y-4"></div>
+        </div>
+      </section>
       <!-- ==================== TRANG 8: ADMIN ==================== -->
       <section id="page-admin" class="page-section hidden py-10 lg:py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -5584,12 +5612,20 @@
         }
 
         if (data.user) {
-          await loadLoggedInUserProfile(data.user);
-          await refreshAllCloudData();
+          try {
+            await loadLoggedInUserProfile(data.user);
+          } catch (err) {
+            console.error("Lỗi tải hồ sơ:", err);
+          }
           closeAuthModal();
           showToast(
             `Chào mừng ${name}! Bạn nhận được +20 Xu & Voucher WELCOME20K.`,
           );
+          try {
+            await refreshAllCloudData();
+          } catch (err) {
+            console.error("Lỗi đồng bộ dữ liệu:", err);
+          }
           if (reopenCheckoutAfterLogin) {
             reopenCheckoutAfterLogin = false;
             openCheckoutModal();
@@ -5630,12 +5666,21 @@
         }
 
         if (data.user) {
-          await loadLoggedInUserProfile(data.user);
-          await refreshAllCloudData();
+          try {
+            await loadLoggedInUserProfile(data.user);
+          } catch (err) {
+            console.error("Lỗi tải hồ sơ:", err);
+          }
           closeAuthModal();
-          showToast(`Xin chào ${currentUser.name}!`);
+          showToast(`Xin chào ${currentUser ? currentUser.name : email}!`);
 
-          if (currentUser.role === "admin" && !reopenCheckoutAfterLogin) {
+          try {
+            await refreshAllCloudData();
+          } catch (err) {
+            console.error("Lỗi đồng bộ dữ liệu:", err);
+          }
+
+          if (currentUser?.role === "admin" && !reopenCheckoutAfterLogin) {
             navigateTo("admin");
           } else if (reopenCheckoutAfterLogin) {
             reopenCheckoutAfterLogin = false;
@@ -9283,12 +9328,14 @@
       function renderCustomerOrders() {
         const container = document.getElementById("customer-orders-list");
         const subtitle = document.getElementById("orders-page-subtitle");
-        const q = document
-          .getElementById("order-search-input")
-          .value.trim()
-          .toLowerCase();
-        document.getElementById("orders-stats").innerHTML = "";
-        document.getElementById("orders-filter-tabs").innerHTML = "";
+        const searchInput = document.getElementById("order-search-input");
+        if (!container || !subtitle || !searchInput) return;
+
+        const q = searchInput.value.trim().toLowerCase();
+        const statsEl = document.getElementById("orders-stats");
+        const tabsEl = document.getElementById("orders-filter-tabs");
+        if (statsEl) statsEl.innerHTML = "";
+        if (tabsEl) tabsEl.innerHTML = "";
 
         if (!currentUser) {
           subtitle.innerText =
